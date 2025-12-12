@@ -1,0 +1,26 @@
+# Ricks Control System Configuration
+
+[window]
+width = 1920
+height = 1080
+fullscreen = false
+title = "Ricks Control System"
+
+[theme]
+background = { r = 0, g = 0, b = 0 }
+primary = { r = 255, g = 0, b = 255 }      # Magenta
+secondary = { r = 0, g = 255, b = 255 }    # Cyan
+accent = { r = 128, g = 0, b = 255 }       # Purple
+text = { r = 255, g = 255, g = 255 }
+border = { r = 100, g = 100, b = 100 }
+
+[layout]
+# Percentage-based layout settings
+tab_bar_height_percent = 10
+content_padding_percent = 5
+
+[raspberry_pi]
+# Pi-specific settings
+enable_hardware_acceleration = true
+target_fps = 60
+vsync = true

@@ -1,0 +1,32 @@
+[package]
+name = "ricks-control-system"
+version = "0.1.0"
+edition = "2021"
+authors = ["Rick"]
+description = "Ricks Control System - A scalable GUI control system for Raspberry Pi"
+
+[dependencies]
+iced = { version = "0.12", features = ["tokio", "image", "canvas"] }
+tokio = { version = "1.0", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+log = "0.4"
+env_logger = "0.11"
+sysinfo = "0.31"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 0
+
+# Raspberry Pi specific optimizations
+[target.aarch64-unknown-linux-gnu]
+linker = "aarch64-linux-gnu-gcc"
+
+[target.armv7-unknown-linux-gnueabihf]
+linker = "arm-linux-gnueabihf-gcc"
